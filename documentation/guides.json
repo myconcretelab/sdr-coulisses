@@ -1,6 +1,6 @@
 {
     "schema": 1,
-    "updated": "2026-11-13",
+    "updated": "2026-11-19",
     "domains": [
         {
             "id": "installation",
@@ -315,7 +315,7 @@
                     "access": "organizer",
                     "summary": "Se proposer et être retenu sont deux étapes différentes.",
                     "steps": [
-                        "Dans le planning, lire la fraction de chaque rôle : « 1/3 » signifie une candidature pour trois places prévues. Les réponses « Partant·e » et « Si besoin » proposant ce rôle comptent comme candidatures. Les places à pourvoir et les personnes retenues restent indiquées en dessous. Un rôle « Complet » n’a plus de place libre.",
+                        "Tant qu’il reste des places à pourvoir, lire les candidatures par rôle dans « Le planning ». Par exemple, « 1/3 » signifie une candidature pour trois places prévues. Les réponses « Partant·e » et « Si besoin » proposant ce rôle comptent comme candidatures. Les places à pourvoir et le nombre de personnes retenues sont indiqués en dessous. Un rôle « Complet » n’a plus de place libre.",
                         "Dans la carte du spectacle, consulter le cadre commun aux réponses et à la composition. La partie haute indique les disponibilités ; la partie basse affiche « Équipe à composer », « Équipe incomplète » ou « Équipe complète » avec le nombre de personnes retenues sur les places prévues. Cliquer sur « Composer l’équipe » dans cette partie basse.",
                         "Consulter le tableau : chaque rôle indique les places prévues, les personnes retenues et les places encore libres. Cliquer sur « Place libre » pour ouvrir le sélecteur de ce rôle.",
                         "Dans la colonne « Disponibles pour ce rôle », cliquer sur le nom d’une personne « Partant·e » ou « Si besoin » pour lui attribuer la place. Seules les personnes qui proposent ce rôle et ne sont pas déjà retenues apparaissent. Les « Partant·e » sont présentées en premier. Chaque choix est enregistré immédiatement. Le sélecteur reste ouvert : cliquer sur d’autres noms pour remplir les places du même rôle à la suite. Le nombre de places restantes et les personnes proposées sont actualisés après chaque ajout. Il se ferme automatiquement quand toutes les places du rôle sont remplies.",
@@ -325,7 +325,7 @@
                     ],
                     "notes": [
                         "Les personnes indisponibles ne sont pas sélectionnables. Pour une personne sans réponse ayant donné son accord directement, cliquer sur une place libre et utiliser la colonne « Ajouter un membre avec son accord ». Les listes « Sans réponse » et « Indisponibles » se trouvent en bas de la fenêtre. La liste des personnes sans réponse porte sur les profils « OK pour la scène ». Les candidatures et réponses déjà reçues restent visibles, même si la case a ensuite été décochée.",
-                        "« Équipe complète » signifie que les places prévues sont attribuées. Un spectacle sans besoins définis n’est pas considéré comme complet.",
+                        "Dès que toutes les places prévues sont attribuées, le bloc « Composition de l’équipe » affiche les noms des personnes retenues par rôle sur la carte du spectacle. Tous les membres des Coulisses le voient. Si une place se libère, la carte affiche de nouveau les candidatures. Un spectacle sans besoins définis affiche « Besoins à préciser ».",
                         "Le bilan des réponses de chaque spectacle compte aussi les « Pas dispo » et détaille les trois disponibilités ainsi que les personnes sans réponse. Une personne compte une seule fois dans ce total, même si elle propose plusieurs rôles ; sa candidature compte dans chacun des rôles proposés.",
                         "Les cartes contiennent le nom, la disponibilité et le repas. Sur téléphone, les colonnes s’empilent et les repères ↔ restent visibles.",
                         "Le compteur des réponses et la barre de participation ne mesurent pas les places attribuées. Le nombre de personnes retenues dépend uniquement des sélections de l’organisation, même si toutes les personnes ont déjà répondu.",
@@ -388,6 +388,7 @@
                     ],
                     "notes": [
                         "Il faut au moins une personne retenue. Le libellé « joueurs » couvre ici les membres sélectionnés, y compris le MC et le DJ.",
+                        "La composition apparaît dans « Le planning » dès que toutes les places sont attribuées, même avant l’envoi des confirmations.",
                         "Les membres ajoutés avec « Ajouter un membre avec son accord » reçoivent aussi la confirmation envoyée avec « Sauvegarder et informer les joueurs ». L’ajout lui-même et « Sauvegarder sans informer » ne déclenchent aucun email.",
                         "La confirmation « Joueurs informés » reste visible après fermeture ou rechargement. Si la composition ou les informations pratiques du message changent, le bouton « Sauvegarder et informer les joueurs » redevient disponible. Une composition inchangée ne renvoie pas les messages déjà transmis.",
                         "Une transmission incertaine doit être vérifiée avant toute nouvelle tentative.",
@@ -498,7 +499,8 @@
                         "Si aucun rôle n’est proposé, les renseigner d’abord dans « Mon profil ».",
                         "Les réponses sont bloquées pour une date passée ou fermée. Contacter l’organisation si un changement est nécessaire.",
                         "Si tu es déjà retenu·e, prévenir aussi l’organisation avant de retirer une disponibilité ou un rôle.",
-                        "Dans le planning, la fraction de chaque rôle indique les candidatures sur les places prévues : « 1/3 » signifie une candidature pour trois places. « Si besoin » compte comme une candidature. Les places à pourvoir diminuent avec les sélections de l’organisation. « Complet » indique que les places du rôle sont attribuées ; les rôles sans besoin sont masqués. Le total des personnes ayant répondu comprend les « Pas dispo » et compte chaque personne une seule fois, même si elle propose plusieurs rôles.",
+                        "Tant qu’il reste des places à pourvoir, « Le planning » affiche les candidatures par rôle. Par exemple, « 1/3 » signifie une candidature pour trois places. « Si besoin » compte comme une candidature. Les places à pourvoir diminuent avec les sélections de l’organisation. « Complet » indique que les places du rôle sont attribuées. Les rôles sans besoin sont masqués.",
+                        "Dès que toutes les places prévues sont attribuées, le bloc « Composition de l’équipe » affiche les noms des personnes retenues par rôle à tous les membres des Coulisses, y compris les personnes sans réponse.",
                         "Le cadre de suivi est réservé à l’organisation et à l’administration. Sa partie haute affiche les réponses sur le total des personnes concernées et le nombre « sans réponse ». Sa partie basse indique séparément les personnes retenues et donne accès à « Composer l’équipe ». Les personnes attendues sont les comptes Membre de la troupe et Organisation, ainsi que les administrateurs ayant un rôle artistique, qui ont coché « OK pour la scène », hors comptes de démonstration. Toutes les réponses déjà reçues restent comptées, y compris celles des personnes sans cette case cochée. Décocher la case retire la personne des réponses attendues mais ne supprime pas sa réponse. Ce total ne désigne pas les destinataires effectivement contactés par email.",
                         "La barre « Participation au sondage » représente ce même total : vert pour « Partant·e », ocre pour « Si besoin », violet pour « Pas dispo » et gris hachuré pour « Sans réponse ». Le pourcentage indique les personnes ayant donné une disponibilité, indisponibles comprises. Une réponse retirée augmente à nouveau les sans réponse si la personne fait partie des profils « OK pour la scène ».",
                         "Pour l’organisation et l’administration, survoler une catégorie de la légende ou un segment de la barre affiche les noms correspondants. Au clavier, atteindre la catégorie avec Tab ; Échap ferme la bulle. Sur téléphone, toucher la catégorie pour garder la bulle ouverte, puis retoucher la catégorie ou toucher ailleurs pour la fermer. Les « Sans réponse » correspondent aux profils « OK pour la scène » qui n’ont pas répondu à ce spectacle."

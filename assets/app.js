@@ -388,16 +388,29 @@
     const complete=total>0&&Object.keys(roleNames).every(role=>roleCounts(e,role).selected>=e.capacity[role]);
     return {kind:complete?'complete':selected?'partial':'empty',label:complete?'Équipe complète':selected?'Équipe incomplète':'Équipe à composer',detail:total?`${selected} / ${total} personne${total>1?'s':''} retenue${total>1?'s':''}`:'Besoins à préciser'};
   }
-  function teamCard(e){
-    if(!data.organizer)return '';
-    const status=teamStatus(e);
+  function teamCard(e,status){
     return `<div class="card-team-panel team-${status.kind}"><div class="card-team-status ${status.kind}"><strong><span aria-hidden="true">${status.kind==='complete'?'✓':'♧'}</span> ${status.label}</strong><small>${status.detail}</small></div><button type="button" class="button secondary card-compose-action" data-organize="${e.id}" aria-label="Composer l’équipe pour ${h(e.title)} du ${h(dateParts(e.date).full)}" aria-haspopup="dialog">Composer l’équipe <span aria-hidden="true">↗</span></button></div>`;
   }
-  function followupCard(e){
+  function followupCard(e,status){
     if(!data.organizer)return '';
-    return `<section class="event-followup" aria-label="Réponses et composition de l’équipe">${responseSummary(e)}${teamCard(e)}</section>`;
+    return `<section class="event-followup" aria-label="Réponses et composition de l’équipe">${responseSummary(e)}${teamCard(e,status)}</section>`;
   }
-  function card(e){const d=dateParts(e.date), mine=e.mine, idx=data.events.indexOf(e), willing=e.responses.filter(r=>r.availability!=='no');return `<article class="match-card color-${idx%3}"><div class="card-top card-response-top"><span class="response-state ${mine?'responded':''}">${e.closed?'Réponses fermées':mine?mine.selectedRole?'★ Dans l’équipe':statusNames[mine.availability]:'● À toi de jouer'}</span></div><div class="card-date card-date-columns"><strong>${String(d.day).padStart(2,'0')}</strong><div class="card-calendar"><span>${h(d.month)} <small>${e.date.slice(0,4)}</small></span><p class="card-date-detail"><span class="weekday-label">${h(d.weekday)}</span><span class="card-time">${e.time?h(e.time.replace(':','h')):'Horaire à venir'}</span></p></div><section class="card-event-details" aria-label="Lieu et format"><p class="card-venue"><span aria-hidden="true">⌖</span> ${h(e.venue)}</p><span class="tag">${h(e.format)}</span></section></div><h3>${eventTitle(e.title)}</h3>${roleSummary(e)}${followupCard(e)}<div class="card-foot"><div class="volunteers">${willing.length?`<div class="avatar-stack">${willing.slice(0,3).map(r=>`<span title="${h(r.name)}">${h(r.name[0])}</span>`).join('')}</div><span>${willing.length} volontaire${willing.length>1?'s':''}</span>`:'<span class="first-volunteer">Et si tu ouvrais le bal ?</span>'}</div><div class="card-actions">${data.organizer?`<button class="card-edit-action" data-edit-event="${e.id}" aria-label="Modifier le spectacle ${h(e.title)}" aria-haspopup="dialog"><span class="card-edit-icon" aria-hidden="true">✎</span> Modifier</button>`:''}<button class="card-action" data-event="${e.id}" aria-label="Mes disponibilités pour ${h(e.title)} du ${h(d.full)}">Mes disponibilités <span>↗</span></button></div></div></article>`;}
+  function volunteers(e){
+    const willing=e.responses.filter(r=>r.availability!=='no');
+    return `<div class="volunteers">${willing.length?`<div class="avatar-stack">${willing.slice(0,3).map(r=>`<span title="${h(r.name)}">${h(r.name[0])}</span>`).join('')}</div><span>${willing.length} volontaire${willing.length>1?'s':''}</span>`:'<span class="first-volunteer">Et si tu ouvrais le bal ?</span>'}</div>`;
+  }
+  function card(e){
+    const d=dateParts(e.date),mine=e.mine,idx=data.events.indexOf(e),status=teamStatus(e);
+    const complete=status.kind==='complete';
+    return `<article class="match-card color-${idx%3}">
+      <div class="card-top card-response-top"><span class="response-state ${mine?'responded':''}">${e.closed?'Réponses fermées':mine?mine.selectedRole?'★ Dans l’équipe':statusNames[mine.availability]:'● À toi de jouer'}</span></div>
+      <div class="card-date card-date-columns"><strong>${String(d.day).padStart(2,'0')}</strong><div class="card-calendar"><span>${h(d.month)} <small>${e.date.slice(0,4)}</small></span><p class="card-date-detail"><span class="weekday-label">${h(d.weekday)}</span><span class="card-time">${e.time?h(e.time.replace(':','h')):'Horaire à venir'}</span></p></div><section class="card-event-details" aria-label="Lieu et format"><p class="card-venue"><span aria-hidden="true">⌖</span> ${h(e.venue)}</p><span class="tag">${h(e.format)}</span></section></div>
+      <h3>${eventTitle(e.title)}</h3>
+      ${complete?teamLineup(e):roleSummary(e)}
+      ${followupCard(e,status)}
+      <div class="card-foot">${complete?'':volunteers(e)}<div class="card-actions">${data.organizer?`<button class="card-edit-action" data-edit-event="${e.id}" aria-label="Modifier le spectacle ${h(e.title)}" aria-haspopup="dialog"><span class="card-edit-icon" aria-hidden="true">✎</span> Modifier</button>`:''}<button class="card-action" data-event="${e.id}" aria-label="Mes disponibilités pour ${h(e.title)} du ${h(d.full)}">Mes disponibilités <span>↗</span></button></div></div>
+    </article>`;
+  }
   function roleCounts(e,key){
     const proposed=e.responses.filter(r=>['yes','maybe'].includes(r.availability)&&r.roles.includes(key));
     return {proposed:proposed.length,maybe:proposed.filter(r=>r.availability==='maybe').length,selected:e.responses.filter(r=>r.selectedRole===key).length};
@@ -472,8 +485,18 @@
     const description=`${replied} réponse${replied>1?'s':''} sur ${total} personne${total>1?'s':''}, dont ${pending} sans réponse`;
     return `<section class="card-responses${replied?' has-responses':''}" data-response-event="${e.id}" aria-label="Participation au sondage"><div class="response-total"><strong>${replied}<small>/${total}</small></strong><span>réponse${replied>1?'s':''}<small>au sondage</small></span></div><button type="button" class="response-reminder" data-remind-event="${e.id}" ${e.closed||!pending?'disabled':''} title="${e.closed?'Les réponses sont fermées':pending?'Choisir les personnes à relancer':'Tout le monde a répondu'}" aria-label="Relancer les sans réponse : ${pending} personne${pending>1?'s':''} pour ${h(e.title)} du ${h(dateParts(e.date).full)}" aria-haspopup="dialog"><span class="response-reminder-count"><b>${pending}</b> sans réponse</span><span class="response-reminder-action" aria-hidden="true">Relancer <span>↗</span></span></button><div class="response-breakdown">${statuses.map(({key,count,singular,plural})=>`<button type="button" class="response-chip response-${key}${count?'':' is-empty'}" data-response-group="${key}" aria-label="${count} ${count>1?plural:singular} : afficher les noms"><i aria-hidden="true"></i><b>${count}</b> ${count>1?plural:singular}</button>`).join('')}</div><div class="response-progress"><p><span>${total?'Participation au sondage':'Aucun membre à compter'}</span><b>${percent} %</b></p><div class="response-meter" role="group" aria-label="${description}">${statuses.filter(({count})=>count>0).map(({key,count,singular,plural})=>`<button type="button" class="response-segment response-${key}" data-response-group="${key}" style="flex:${count} 1 0" aria-label="${count} ${count>1?plural:singular} : afficher les noms"></button>`).join('')}</div></div></section>`;
   }
+  function teamLineup(e){
+    const roles=compositionRoles(e);
+    return `<section class="card-lineup" aria-labelledby="lineup-${e.id}">
+      <h4 id="lineup-${e.id}">Composition de l’équipe</h4>
+      <div class="role-meters" style="--role-count:${roles.length}">${roles.map(([key,name])=>{
+        const people=e.responses.filter(person=>person.selectedRole===key).sort((a,b)=>a.name.localeCompare(b.name,'fr'));
+        return `<section class="role-summary complete"><h5>${key==='joueur'?'Joueur·ses':name}</h5><ul role="list">${people.map(person=>`<li>${h(person.name)}</li>`).join('')}</ul></section>`;
+      }).join('')}</div>
+    </section>`;
+  }
   function roleSummary(e){
-    const roles=Object.entries(roleNames).filter(([key])=>e.capacity[key]>0);
+    const roles=compositionRoles(e);
     if(!roles.length)return '<p class="role-needs-empty">Besoins à préciser</p>';
     return `<div class="role-meters" style="--role-count:${roles.length}">${roles.map(([key,name])=>{
       const count=roleCounts(e,key),capacity=e.capacity[key],remaining=Math.max(0,capacity-count.selected),complete=remaining===0;

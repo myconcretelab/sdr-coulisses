@@ -56,6 +56,11 @@ body.sdr-workspace{--ink:#292823;--cream:#faf9f4;--paper:#fffefa;--muted:#74756f
 :where(body.sdr-workspace) .role-summary .meter{background:#ffffffb3}
 :where(body.sdr-workspace) .role-summary.complete .meter>span{background:#7d9850}
 :where(body.sdr-workspace) .role-needs-empty{font-size:12px;color:var(--muted);padding:14px 0;margin:0;border-bottom:1px dashed var(--line)}
+:where(body.sdr-workspace) .card-lineup>h4{font-family:var(--font);font-size:13px;font-weight:600;margin:0 0 9px}
+:where(body.sdr-workspace) .card-lineup .role-summary{padding:12px}
+:where(body.sdr-workspace) .card-lineup h5{font-family:var(--font);font-size:12px;font-weight:600;margin:0 0 7px;color:var(--need-ink)}
+:where(body.sdr-workspace) .card-lineup ul{display:grid;gap:4px;margin:0;padding:0;list-style:none;font-size:14px;line-height:1.4;overflow-wrap:anywhere}
+@media(max-width:560px){:where(body.sdr-workspace) .card-lineup .role-meters{grid-template-columns:1fr}}
 @media(max-width:360px){:where(body.sdr-workspace) .role-meters{gap:6px}:where(body.sdr-workspace) .role-summary{padding:10px 7px}:where(body.sdr-workspace) .role-summary h4{font-size:11px}:where(body.sdr-workspace) .role-candidatures{font-size:9px}}
 :where(body.sdr-workspace) .event-followup{margin-top:16px;border:1px solid #d9d6df;border-radius:10px;background:#f2f1e9}
 :where(body.sdr-workspace) .card-responses{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:14px}
