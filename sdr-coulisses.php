@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Coulisse — Gestion de troupe
  * Description: Spectacles, disponibilités, équipes, invitations et documentation pour les troupes.
- * Version: 1.17.2
+ * Version: 1.17.3
  * Requires at least: 6.5
  * Requires PHP: 8.1
  * License: GPL-2.0-or-later
@@ -58,7 +58,7 @@ final class SDR_Coulisses {
             wp_safe_redirect(SDR_Settings::workspace_url()); exit;
         });
         add_action('wp_enqueue_scripts', function(){
-            wp_register_style('sdr-ui',plugins_url('assets/app.css',__FILE__),[], '1.17.2');
+            wp_register_style('sdr-ui',plugins_url('assets/app.css',__FILE__),[], '1.17.3');
             wp_enqueue_style('sdr-public');
             if(SDR_Settings::is_workspace()){
                 wp_enqueue_style('sdr-ui');wp_enqueue_style('sdr-documentation',plugins_url('assets/documentation.css',__FILE__),['sdr-ui'], '1.11.0');
@@ -192,6 +192,11 @@ final class SDR_Coulisses {
             ['methods'=>'POST','permission_callback'=>[__CLASS__,'organizer'],'callback'=>[__CLASS__,'update_event']],
         ]);
         register_rest_route('sdr/v1','/profile',['methods'=>'POST','permission_callback'=>[__CLASS__,'member'],'callback'=>[__CLASS__,'save_profile']]);
+        register_rest_route('sdr/v1','/members',[
+            ['methods'=>'GET','permission_callback'=>[__CLASS__,'organizer'],'callback'=>[__CLASS__,'list_members']],
+            ['methods'=>'POST','permission_callback'=>[__CLASS__,'organizer'],'callback'=>[__CLASS__,'create_member']],
+        ]);
+        register_rest_route('sdr/v1','/members/(?P<id>\d+)',['methods'=>'POST','permission_callback'=>[__CLASS__,'organizer'],'callback'=>[__CLASS__,'update_member']]);
         register_rest_route('sdr/v1','/profile-photo',['methods'=>'POST','permission_callback'=>[__CLASS__,'member'],'callback'=>[__CLASS__,'save_profile_photo']]);
         register_rest_route('sdr/v1','/password',['methods'=>'POST','permission_callback'=>[__CLASS__,'member'],'callback'=>[__CLASS__,'save_password']]);
         register_rest_route('sdr/v1','/events/(?P<id>\d+)/response',['methods'=>'POST','permission_callback'=>[__CLASS__,'member'],'callback'=>[__CLASS__,'respond']]);
@@ -401,6 +406,59 @@ final class SDR_Coulisses {
             delete_post_meta($id,'_sdr_team_finalized_hash');
             return ['saved'=>true,'event'=>self::event_data(get_post($id))];
         });
+    }
+    static function member_account($user){
+        return ['id'=>(int)$user->ID,'name'=>$user->display_name,'email'=>$user->user_email,'phone'=>(string)get_user_meta($user->ID,'sdr_phone',true),'roles'=>self::profile($user->ID)['roles'],'stageOptIn'=>(bool)get_user_meta($user->ID,'sdr_stage_opt_in',true)];
+    }
+    static function managed_member($id){
+        $user=get_userdata($id);
+        return $user && $user->roles===['sdr_member'] && !get_user_meta($id,'sdr_demo',true) ? $user : false;
+    }
+    static function list_members(){
+        $members=array_values(array_filter(get_users(['role'=>'sdr_member','orderby'=>'display_name','order'=>'ASC']),static fn($user)=>self::managed_member($user->ID)));
+        $response=rest_ensure_response(array_map([__CLASS__,'member_account'],$members));
+        $response->header('Cache-Control','no-store, private');
+        return $response;
+    }
+    static function member_input($req){
+        $data=$req->get_json_params();
+        if(!is_array($data) || !is_string($data['name']??null) || !is_string($data['email']??null) || !is_string($data['phone']??null) || !is_array($data['roles']??null) || !is_bool($data['stageOptIn']??null) || !is_bool($data['invite']??null)) return self::error('Vérifie les informations du membre.');
+        $name=trim(sanitize_text_field($data['name']));
+        $email=trim($data['email']);
+        $phone=trim(sanitize_text_field($data['phone']));
+        if($name==='' || mb_strlen($name)>100) return self::error('Indique un nom de 100 caractères maximum.');
+        if(!is_email($email) || strlen($email)>100) return self::error('Indique une adresse email valide.');
+        if(mb_strlen($phone)>30) return self::error('Le téléphone ne peut pas dépasser 30 caractères.');
+        if(count($data['roles'])>count(self::ROLES) || count(array_filter($data['roles'],'is_string'))!==count($data['roles']) || array_diff($data['roles'],array_keys(self::ROLES))) return self::error('Choisis des rôles artistiques valides.');
+        return ['name'=>$name,'email'=>sanitize_email($email),'phone'=>$phone,'roles'=>array_values(array_unique($data['roles'])),'stageOptIn'=>$data['stageOptIn'],'invite'=>$data['invite']];
+    }
+    static function save_member_meta($id,$input){
+        update_user_meta($id,'sdr_roles',$input['roles']);
+        update_user_meta($id,'sdr_stage_opt_in',$input['stageOptIn']);
+        update_user_meta($id,'sdr_phone',$input['phone']);
+    }
+    static function create_member($req){
+        $input=self::member_input($req); if(is_wp_error($input)) return $input;
+        if(email_exists($input['email'])) return self::error('Cette adresse email est déjà utilisée par un compte.');
+        $login='sdr-membre-'.strtolower(wp_generate_password(12,false,false));
+        while(username_exists($login)) $login='sdr-membre-'.strtolower(wp_generate_password(12,false,false));
+        $id=wp_insert_user(['user_login'=>$login,'user_pass'=>wp_generate_password(32,true,true),'user_email'=>$input['email'],'display_name'=>$input['name'],'role'=>'sdr_member']);
+        if(is_wp_error($id)) return self::error($id->get_error_message());
+        self::save_member_meta($id,$input);
+        if($input['invite']) wp_new_user_notification($id,null,'user');
+        return rest_ensure_response(self::member_account(get_userdata($id)));
+    }
+    static function update_member($req){
+        $id=(int)$req['id']; $user=self::managed_member($id);
+        if(!$user) return self::error('Compte membre introuvable ou non modifiable.',404);
+        $input=self::member_input($req); if(is_wp_error($input)) return $input;
+        $other=email_exists($input['email']);
+        if($other && (int)$other!==$id) return self::error('Cette adresse email est déjà utilisée par un compte.');
+        $updated=wp_update_user(['ID'=>$id,'display_name'=>$input['name'],'user_email'=>$input['email']]);
+        if(is_wp_error($updated)) return self::error($updated->get_error_message());
+        self::save_member_meta($id,$input);
+        if($input['invite']) wp_new_user_notification($id,null,'user');
+        return rest_ensure_response(self::member_account(get_userdata($id)));
     }
     static function save_profile($req){
         $uid=get_current_user_id(); $data=$req->get_json_params();
@@ -803,7 +861,7 @@ final class SDR_Coulisses {
         if(!self::member()) return '<div class="login-callout"><h2>Bienvenue dans les coulisses.</h2><p>Cet espace est réservé aux membres de la troupe.</p><a class="button primary" href="'.esc_url(wp_login_url(SDR_Settings::workspace_url())).'">Se connecter →</a></div>';
         wp_enqueue_script('sdr-event-reminders',plugins_url('assets/event-reminders.js',__FILE__),[], '1.16.0',true);
         wp_enqueue_script('sdr-documentation',plugins_url('assets/documentation.js',__FILE__),[], '1.10.0',true);
-        wp_enqueue_script('sdr-app',plugins_url('assets/app.js',__FILE__),['sdr-event-reminders','sdr-documentation'], '1.17.2',true);
+        wp_enqueue_script('sdr-app',plugins_url('assets/app.js',__FILE__),['sdr-event-reminders','sdr-documentation'], '1.17.3',true);
         $facebook = get_page_by_path('connexion-facebook');
         $facebook_url = $facebook && $facebook->post_status === 'publish' && has_shortcode($facebook->post_content, 'sdr_facebook') ? get_permalink($facebook) : '';
         wp_add_inline_script('sdr-app','window.SDR='.wp_json_encode(['api'=>rest_url('sdr/v1/'),'nonce'=>wp_create_nonce('wp_rest'),'home'=>home_url('/'),'facebookUrl'=>$facebook_url,'logo'=>SDR_Settings::identity()['logo'],'identity'=>SDR_Settings::identity(),'admin'=>admin_url(),'relances'=>class_exists('SDR_Relances') && SDR_Relances::allowed()?SDR_Relances::workspace_url():'','adminLogin'=>add_query_arg('sdr_admin','1',wp_login_url(admin_url(),true)),'logout'=>html_entity_decode(wp_logout_url(home_url('/')),ENT_QUOTES,'UTF-8')]).';','before');

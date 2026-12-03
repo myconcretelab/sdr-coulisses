@@ -3,7 +3,7 @@ Contributors: myconcretelab
 Tags: theatre, events, members, availability
 Requires at least: 6.5
 Requires PHP: 8.1
-Stable tag: 1.17.2
+Stable tag: 1.17.3
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -27,7 +27,7 @@ Les comptes, réponses et contacts sont stockés dans ce WordPress.
 1. Téléverser le ZIP depuis Extensions → Ajouter une extension, puis l’activer.
 2. Ouvrir Réglages → Coulisse, personnaliser l’identité et enregistrer.
 3. Créer la page des Coulisses ou choisir une page contenant son bloc.
-4. Configurer les comptes Membre de la troupe et Organisation.
+4. Créer au besoin un compte Organisation dans WordPress, puis gérer les comptes Membre de la troupe depuis les Coulisses, avec des invitations facultatives.
 5. Vérifier les emails avec l’aperçu adressé à son propre compte administrateur.
 
 == Frequently Asked Questions ==
@@ -51,6 +51,9 @@ conservent leur déploiement habituel.
 Elles sont conservées. Aucun effacement automatique n’est exécuté.
 
 == Changelog ==
+
+= 1.17.3 =
+* L’organisation crée et modifie les comptes Membre de la troupe depuis les Coulisses, choisit leurs rôles artistiques et peut envoyer une invitation lors de la sauvegarde.
 
 = 1.17.2 =
 * Le planning affiche la composition par rôle à tous les membres des Coulisses dès que toutes les places sont attribuées.

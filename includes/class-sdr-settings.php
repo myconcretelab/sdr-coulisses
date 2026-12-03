@@ -145,7 +145,7 @@ final class SDR_Settings {
         }
         echo '</select><p class="description">Seules les pages publiées contenant le bloc des Coulisses sont proposées. Leurs visiteurs doivent se connecter avec un compte membre.</p></td></tr></tbody></table>';
         submit_button('Enregistrer les réglages');echo '</form><hr><h2>Espace membres</h2>';
-        if (self::workspace_id()) echo '<p><a class="button button-primary" href="'.esc_url(self::workspace_url()).'">Ouvrir les Coulisses</a> <a class="button" href="'.esc_url(get_edit_post_link(self::workspace_id())).'">Modifier la page</a></p><p>La page est prête. Crée ou configure les comptes Membre de la troupe et Organisation dans Comptes / Utilisateurs.</p>';
+        if (self::workspace_id()) echo '<p><a class="button button-primary" href="'.esc_url(self::workspace_url()).'">Ouvrir les Coulisses</a> <a class="button" href="'.esc_url(get_edit_post_link(self::workspace_id())).'">Modifier la page</a></p><p>La page est prête. Gère les membres dans « Membres de la troupe » depuis les Coulisses. Crée les comptes Organisation dans Comptes / Utilisateurs.</p>';
         else { echo '<p>Crée une page dédiée à l’espace membres. Cette action ne change ni l’accueil ni le menu du site.</p><form method="post" action="'.esc_url(admin_url('admin-post.php')).'"><input type="hidden" name="action" value="sdr_create_workspace">';wp_nonce_field('sdr_create_workspace');submit_button('Créer la page des Coulisses', 'primary', 'submit', false);echo '</form>'; }
         echo '<h2>Vérifier les emails</h2><p>Dans « Modèles d’emails », ouvre un modèle puis utilise « M’envoyer cet aperçu ». Le test part uniquement vers ton compte administrateur et ne contacte aucun membre de la troupe.</p></div>';
     }

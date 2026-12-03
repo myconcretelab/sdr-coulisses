@@ -327,3 +327,37 @@ body.sdr-workspace.sdr-relances-open{overflow:hidden}
 :where(body.sdr-workspace) .manual-member-badge{display:block;font-size:10px;line-height:1.5;color:#654d84;font-weight:500}
 :where(body.sdr-workspace) .casting-person:has(.manual-member-badge){flex-wrap:wrap}
 :where(body.sdr-workspace) .casting-person .manual-member-badge{flex-basis:100%;padding-left:21px}
+/* Gestion des comptes membres dans les Coulisses. */
+:where(body.sdr-workspace) .member-layout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(300px,.9fr);gap:22px;align-items:start}
+:where(body.sdr-workspace) .member-list,:where(body.sdr-workspace) .member-editor{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:24px;min-width:0}
+:where(body.sdr-workspace) .member-list-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+:where(body.sdr-workspace) .member-list h2,:where(body.sdr-workspace) .member-editor h2{font-size:23px;margin:0;letter-spacing:-.04em}
+:where(body.sdr-workspace) .member-list h2 small{font-size:13px;color:var(--muted);margin-left:6px}
+:where(body.sdr-workspace) .member-search{width:100%;margin-bottom:16px}
+:where(body.sdr-workspace) .member-search input{font-size:14px}
+:where(body.sdr-workspace) .member-rows{max-height:680px;overflow:auto;border-top:1px solid var(--line)}
+:where(body.sdr-workspace) .member-row{display:flex;align-items:center;gap:12px;width:100%;padding:14px 8px;text-align:left;background:transparent;border-bottom:1px solid var(--line);border-radius:0}
+:where(body.sdr-workspace) .member-row:hover,:where(body.sdr-workspace) .member-row.selected{background:#f1ebfa}
+:where(body.sdr-workspace) .member-row-info{display:block;min-width:0;flex:1}
+:where(body.sdr-workspace) .member-row-info strong,:where(body.sdr-workspace) .member-row-info small,:where(body.sdr-workspace) .member-row-info>span{display:block;overflow-wrap:anywhere}
+:where(body.sdr-workspace) .member-row-info strong{font-size:14px}
+:where(body.sdr-workspace) .member-row-info small{font-size:11px;color:var(--muted);margin:3px 0}
+:where(body.sdr-workspace) .member-row-info>span{font-size:11px;color:#62577a}
+:where(body.sdr-workspace) .member-empty{font-size:13px;color:var(--muted);padding:16px 4px}
+:where(body.sdr-workspace) .member-editor>p{font-size:12px;color:var(--muted);line-height:1.6;margin:8px 0 24px}
+:where(body.sdr-workspace) #member-form>label:not(.check-line){display:flex;flex-direction:column;gap:7px;margin:0 0 16px;font-size:12px;font-weight:600}
+:where(body.sdr-workspace) #member-form input[type="text"],:where(body.sdr-workspace) #member-form input[type="email"],:where(body.sdr-workspace) #member-form input[type="tel"]{width:100%;padding:12px;border:1px solid var(--line);border-radius:7px;background:#fff;font-size:14px}
+:where(body.sdr-workspace) #member-form .optional{font-weight:400;color:var(--muted)}
+:where(body.sdr-workspace) #member-form fieldset{border:0;padding:0;margin:20px 0}
+:where(body.sdr-workspace) #member-form legend{font-size:12px;font-weight:700;margin-bottom:10px}
+:where(body.sdr-workspace) .member-role-options{display:flex;gap:8px;flex-wrap:wrap}
+:where(body.sdr-workspace) #member-form .check-line{display:flex;align-items:flex-start;gap:7px;font-size:12px;font-weight:500;cursor:pointer}
+:where(body.sdr-workspace) .member-role-options .check-line{padding:9px 11px;background:#f1ebfa;border-radius:7px}
+:where(body.sdr-workspace) #member-form input[type="checkbox"]{width:17px;height:17px;accent-color:#7653ac;flex-shrink:0}
+:where(body.sdr-workspace) .member-opt-in{margin:18px 0}
+:where(body.sdr-workspace) .member-opt-in small{display:block;font-size:11px;color:var(--muted);margin-top:4px;line-height:1.5}
+:where(body.sdr-workspace) .member-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:24px}
+:where(body.sdr-workspace) .member-actions .button{justify-content:center}
+:where(body.sdr-workspace) #member-form .form-message{font-size:12px;margin-top:12px}
+@media(max-width:1050px){:where(body.sdr-workspace) .member-layout{grid-template-columns:1fr}}
+@media(max-width:560px){:where(body.sdr-workspace) .member-list,:where(body.sdr-workspace) .member-editor{padding:17px}:where(body.sdr-workspace) .member-list-heading{align-items:flex-start;flex-direction:column}:where(body.sdr-workspace) .member-actions .button{width:100%}}

@@ -14,8 +14,9 @@ le WordPress de chaque troupe. Aucun service central ni compte externe n’est r
 3. Ouvrir **Réglages → Coulisse** et enregistrer le nom et l’identité de la troupe.
 4. Cliquer sur **Créer la page des Coulisses**, ou choisir une page publiée contenant
    le bloc **Coulisses de la troupe**. L’accueil et le menu du site ne sont pas modifiés.
-5. Configurer les comptes **Membre de la troupe** et **Organisation**, puis ouvrir
-   les Coulisses. Les administrateurs ont aussi accès à l’espace.
+5. Créer au besoin un compte **Organisation** dans WordPress, puis ouvrir les
+   Coulisses. L’organisation peut y créer et gérer les comptes **Membre de la troupe**,
+   choisir leurs rôles artistiques et envoyer une invitation facultative.
 6. Dans **Modèles d’emails**, tester l’envoi vers son propre compte avant de contacter
    les membres. La réception dépend du service d’email configuré sur le WordPress.
 
