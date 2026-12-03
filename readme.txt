@@ -3,7 +3,7 @@ Contributors: myconcretelab
 Tags: theatre, events, members, availability
 Requires at least: 6.5
 Requires PHP: 8.1
-Stable tag: 1.17.3
+Stable tag: 1.17.4
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -51,6 +51,9 @@ conservent leur déploiement habituel.
 Elles sont conservées. Aucun effacement automatique n’est exécuté.
 
 == Changelog ==
+
+= 1.17.4 =
+* Menu latéral légèrement compacté et bouton Documentation placé dans l’en-tête, avec son icône.
 
 = 1.17.3 =
 * L’organisation crée et modifie les comptes Membre de la troupe depuis les Coulisses, choisit leurs rôles artistiques et peut envoyer une invitation lors de la sauvegarde.

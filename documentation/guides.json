@@ -152,6 +152,7 @@
                     "access": "all",
                     "summary": "Les boutons disponibles dépendent du rôle attribué à ton compte.",
                     "steps": [
+                        "Ouvrir « Documentation » dans l’en-tête des Coulisses pour retrouver les guides et procédures.",
                         "Un membre consulte le planning, renseigne ses disponibilités et modifie son profil.",
                         "L’organisation crée et modifie les spectacles, compose les équipes, envoie les invitations ou relances et gère les comptes « Membre de la troupe » dans les Coulisses.",
                         "L’administration dispose aussi des réglages WordPress, de tous les comptes, des fiches de référence et des modèles d’emails.",

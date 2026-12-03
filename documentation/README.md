@@ -1,6 +1,6 @@
 # Documentation intégrée aux Coulisses
 
-L’entrée **Documentation**, au-dessus de la navigation habituelle, charge les guides
+Le bouton **Documentation**, dans l’en-tête des Coulisses, charge les guides
 depuis `GET /sdr/v1/documentation` avec les mêmes permissions que les Coulisses.
 La recherche ignore la casse et les accents. Chaque guide a un domaine, des étapes,
 des remarques, un niveau d’accès et un lien direct partageable entre membres.

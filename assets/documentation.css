@@ -1,15 +1,13 @@
 /* Guides use the same paper, ink and accent colours as the Coulisses. */
 #sdr-app .documentation-entry {
-    display:flex;align-items:center;gap:11px;width:100%;margin:24px 0 0;padding:15px 13px;
+    display:inline-flex;align-items:center;gap:7px;flex-shrink:0;margin:0;padding:8px 11px;
     border:1px solid #9275b8;border-radius:7px;background:#e5d9f3;color:#44305e;
     box-shadow:2px 3px 0 #4b345019;text-align:left;
 }
 #sdr-app .documentation-entry:hover { background:#d9c7ee; }
 #sdr-app .documentation-entry[aria-current=page] { background:#563779;color:#fff; }
-#sdr-app .documentation-entry svg { width:25px;height:25px;flex-shrink:0; }
-#sdr-app .documentation-entry strong { display:block;font-size:13px; }
-#sdr-app .documentation-entry small { display:block;margin-top:4px;font-size:10px;line-height:1.4; }
-#sdr-app .documentation-entry + .sidebar-label { margin-top:26px; }
+#sdr-app .documentation-entry svg { width:18px;height:18px;flex-shrink:0; }
+#sdr-app .documentation-entry strong { display:block;font-size:11px;letter-spacing:0; }
 #sdr-app .app-sidebar { overflow-y:auto; }
 .documentation-heading { margin-bottom:28px; }
 .documentation-heading h1 { font-size:43px;line-height:1.1;margin:0 0 14px; }
@@ -65,9 +63,8 @@
     .documentation-guide-title { flex:1; }
 }
 @media(max-width:800px) {
-    #sdr-app .documentation-entry { width:max-content;max-width:100%;margin:15px 0 0;padding:11px 15px; }
-    #sdr-app .documentation-entry small { display:none; }
-    #sdr-app .documentation-entry strong { font-size:12px; }
+    #sdr-app .documentation-entry { width:36px;height:36px;justify-content:center;padding:7px; }
+    #sdr-app .documentation-entry span { display:none; }
     .documentation-heading h1 { font-size:34px; }
     .documentation-layout { grid-template-columns:minmax(0,1fr); }
     .documentation-domains { position:static;display:flex;gap:7px;overflow-x:auto;padding:3px 3px 10px; }

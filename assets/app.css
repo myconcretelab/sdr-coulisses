@@ -361,3 +361,18 @@ body.sdr-workspace.sdr-relances-open{overflow:hidden}
 :where(body.sdr-workspace) #member-form .form-message{font-size:12px;margin-top:12px}
 @media(max-width:1050px){:where(body.sdr-workspace) .member-layout{grid-template-columns:1fr}}
 @media(max-width:560px){:where(body.sdr-workspace) .member-list,:where(body.sdr-workspace) .member-editor{padding:17px}:where(body.sdr-workspace) .member-list-heading{align-items:flex-start;flex-direction:column}:where(body.sdr-workspace) .member-actions .button{width:100%}}
+
+/* Les éléments de navigation restent visibles sur un écran de bureau courant. */
+@media(min-width:801px){
+  #sdr-app .app-sidebar{padding-top:22px;padding-bottom:14px}
+  #sdr-app .app-sidebar .sidebar-label{margin:17px 8px 8px}
+  #sdr-app .app-sidebar .org-label{margin-top:15px}
+  #sdr-app .app-sidebar .nav-item{min-height:41px;margin:2px 0;padding:9px 10px;gap:10px}
+  #sdr-app .app-sidebar:has(.org-label) .back-site{padding-top:12px;margin-bottom:12px}
+  #sdr-app .app-sidebar .sidebar-user{padding-top:12px}
+}
+@media(max-width:560px){
+  #sdr-app .app-topbar>span:first-child{display:none}
+  #sdr-app .topbar-actions{width:100%;justify-content:space-between}
+  #sdr-app .topbar-actions .admin-access,#sdr-app .topbar-actions .season-pill{white-space:nowrap}
+}

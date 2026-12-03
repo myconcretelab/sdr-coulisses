@@ -26,7 +26,7 @@ le stockage, les rôles et la page privée. Il distingue les essais manuels des 
 n’est envoyé par ces contrôles. Les guides expliquent le premier essai, la mise à jour
 par ZIP et les signalements GitHub.
 
-La documentation détaillée se trouve en haut de la navigation des Coulisses.
+La documentation détaillée s’ouvre depuis l’en-tête des Coulisses.
 L’agenda, le trombinoscope, les informations pratiques et les spectacles liés
 s’insèrent dans les pages publiques avec les blocs Gutenberg du plugin.
 
