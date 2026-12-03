@@ -355,7 +355,9 @@ body.sdr-workspace.sdr-relances-open{overflow:hidden}
 :where(body.sdr-workspace) .member-search input{font-size:14px}
 :where(body.sdr-workspace) .member-rows{max-height:680px;overflow:auto;border-top:1px solid var(--line)}
 :where(body.sdr-workspace) .member-row{display:flex;align-items:center;gap:12px;width:100%;padding:14px 8px;text-align:left;background:transparent;border-bottom:1px solid var(--line);border-radius:0}
+:where(body.sdr-workspace) .member-row[hidden]{display:none}
 :where(body.sdr-workspace) .member-row:hover,:where(body.sdr-workspace) .member-row.selected{background:#f1ebfa}
+:where(body.sdr-workspace) .member-row-readonly:hover{background:transparent}
 :where(body.sdr-workspace) .member-row-info{display:block;min-width:0;flex:1}
 :where(body.sdr-workspace) .member-row-info strong,:where(body.sdr-workspace) .member-row-info small,:where(body.sdr-workspace) .member-row-info>span{display:block;overflow-wrap:anywhere}
 :where(body.sdr-workspace) .member-row-info strong{font-size:14px}
@@ -367,6 +369,7 @@ body.sdr-workspace.sdr-relances-open{overflow:hidden}
 :where(body.sdr-workspace) .member-badge-mc{border-color:#d7c8e9;background:#eee8f8;color:#69508a}
 :where(body.sdr-workspace) .member-badge-dj{border-color:#d4dab7;background:#f0f2e1;color:#5a6b34}
 :where(body.sdr-workspace) .member-badge-stage{border-color:#b9d6c2;background:#e8f4e9;color:#2d6846}
+:where(body.sdr-workspace) .member-badge-account{border-color:#d6d3dc;background:#efedf2;color:#595368}
 :where(body.sdr-workspace) .member-no-role{margin-left:auto;color:var(--muted);font-size:11px;white-space:nowrap}
 :where(body.sdr-workspace) .member-empty{font-size:13px;color:var(--muted);padding:16px 4px}
 :where(body.sdr-workspace) .member-editor>p{font-size:12px;color:var(--muted);line-height:1.6;margin:8px 0 24px}

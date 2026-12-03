@@ -3,7 +3,7 @@ Contributors: myconcretelab
 Tags: theatre, events, members, availability
 Requires at least: 6.5
 Requires PHP: 8.1
-Stable tag: 1.17.6
+Stable tag: 1.17.7
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -51,6 +51,9 @@ conservent leur déploiement habituel.
 Elles sont conservées. Aucun effacement automatique n’est exécuté.
 
 == Changelog ==
+
+= 1.17.7 =
+* La liste de la troupe inclut les comptes d’organisation et les administrateurs ayant un profil artistique, dans les macarons et les effectifs. L’organisation peut modifier les fiches des membres et des autres organisateurs depuis les Coulisses.
 
 = 1.17.6 =
 * La liste « Membres de la troupe » affiche les rôles et « OK pour la scène » sous forme de macarons à droite de chaque ligne, avec les effectifs par catégorie en haut.
