@@ -168,13 +168,14 @@
                     "access": "organizer",
                     "summary": "Créer un compte membre, choisir ses rôles artistiques et décider de l’envoi de son invitation.",
                     "steps": [
-                        "Ouvrir « Membres de la troupe » dans la navigation des Coulisses. Rechercher un membre pour ouvrir sa fiche, ou cliquer sur « Ajouter un membre ».",
+                        "Ouvrir « Membres de la troupe » dans la navigation des Coulisses. En haut, lire les effectifs « Joueur·ses », « MC », « DJ » et « OK pour la scène ». À droite de chaque ligne, les macarons indiquent les choix du profil. Rechercher un membre pour ouvrir sa fiche, ou cliquer sur « Ajouter un membre ».",
                         "Renseigner « Nom affiché » et « Adresse email ». Le téléphone est facultatif. Cocher « Joueur·se », « MC » et/ou « DJ » selon ses rôles dans la troupe.",
                         "Cocher « OK pour la scène » si la personne souhaite recevoir les invitations à jouer, faire le MC ou le DJ. Ce choix est indépendant des rôles cochés.",
                         "Pour un nouveau compte, laisser cochée ou décocher « Envoyer une invitation pour définir le mot de passe », puis cliquer sur « Créer le compte ». Le choix est coché au départ.",
                         "Pour modifier un compte, cliquer sur sa ligne, changer les informations et cliquer sur « Enregistrer les modifications ». La case d’invitation est décochée au départ ; la cocher permet d’envoyer une invitation après coup."
                     ],
                     "notes": [
+                        "Une personne ayant plusieurs rôles est comptée dans chaque catégorie correspondante. « OK pour la scène » est compté séparément. Les effectifs et les macarons se mettent à jour après l’enregistrement d’un membre.",
                         "La création sans invitation enregistre le compte, mais la personne devra recevoir plus tard une invitation ou un lien de réinitialisation pour définir son mot de passe. L’invitation utilise l’email WordPress ; sa réception dépend de l’envoi configuré sur le site.",
                         "La liste et le formulaire sont réservés à l’organisation et à l’administration. Seuls les comptes « Membre de la troupe » sont modifiables ici ; les comptes « Organisation », « Administrateur » et les autres rôles restent gérés dans Comptes / Utilisateurs.",
                         "Une adresse email déjà utilisée, un nom manquant, une adresse invalide ou un rôle inconnu bloque l’enregistrement. Corriger le champ indiqué avant de recommencer.",

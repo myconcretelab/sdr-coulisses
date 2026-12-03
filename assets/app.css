@@ -344,6 +344,8 @@ body.sdr-workspace.sdr-relances-open{overflow:hidden}
 :where(body.sdr-workspace) .casting-person:has(.manual-member-badge){flex-wrap:wrap}
 :where(body.sdr-workspace) .casting-person .manual-member-badge{flex-basis:100%;padding-left:21px}
 /* Gestion des comptes membres dans les Coulisses. */
+:where(body.sdr-workspace) .member-counts{display:flex;flex-wrap:wrap;gap:5px 16px;margin-top:12px;color:#77766f;font-size:11px;line-height:1.4}
+:where(body.sdr-workspace) .member-counts b{color:#514e49;font-size:12px;font-variant-numeric:tabular-nums}
 :where(body.sdr-workspace) .member-layout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(300px,.9fr);gap:22px;align-items:start}
 :where(body.sdr-workspace) .member-list,:where(body.sdr-workspace) .member-editor{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:24px;min-width:0}
 :where(body.sdr-workspace) .member-list-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
@@ -359,6 +361,13 @@ body.sdr-workspace.sdr-relances-open{overflow:hidden}
 :where(body.sdr-workspace) .member-row-info strong{font-size:14px}
 :where(body.sdr-workspace) .member-row-info small{font-size:11px;color:var(--muted);margin:3px 0}
 :where(body.sdr-workspace) .member-row-info>span{font-size:11px;color:#62577a}
+:where(body.sdr-workspace) .member-row-info strong,:where(body.sdr-workspace) .member-row-info small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+:where(body.sdr-workspace) .member-badges{display:flex;align-items:center;justify-content:flex-end;gap:4px;flex-shrink:0;margin-left:auto}
+:where(body.sdr-workspace) .member-badge{display:inline-flex;align-items:center;padding:4px 7px;border:1px solid #e6cfb7;border-radius:999px;background:#f8ecdf;color:#865634;font-size:10px;font-weight:600;line-height:1.1;white-space:nowrap}
+:where(body.sdr-workspace) .member-badge-mc{border-color:#d7c8e9;background:#eee8f8;color:#69508a}
+:where(body.sdr-workspace) .member-badge-dj{border-color:#d4dab7;background:#f0f2e1;color:#5a6b34}
+:where(body.sdr-workspace) .member-badge-stage{border-color:#b9d6c2;background:#e8f4e9;color:#2d6846}
+:where(body.sdr-workspace) .member-no-role{margin-left:auto;color:var(--muted);font-size:11px;white-space:nowrap}
 :where(body.sdr-workspace) .member-empty{font-size:13px;color:var(--muted);padding:16px 4px}
 :where(body.sdr-workspace) .member-editor>p{font-size:12px;color:var(--muted);line-height:1.6;margin:8px 0 24px}
 :where(body.sdr-workspace) #member-form>label:not(.check-line){display:flex;flex-direction:column;gap:7px;margin:0 0 16px;font-size:12px;font-weight:600}
@@ -376,7 +385,9 @@ body.sdr-workspace.sdr-relances-open{overflow:hidden}
 :where(body.sdr-workspace) .member-actions .button{justify-content:center}
 :where(body.sdr-workspace) #member-form .form-message{font-size:12px;margin-top:12px}
 @media(max-width:1050px){:where(body.sdr-workspace) .member-layout{grid-template-columns:1fr}}
+@media(max-width:680px){:where(body.sdr-workspace) .member-badges{display:grid;grid-template-columns:repeat(2,max-content);justify-items:start;gap:3px}:where(body.sdr-workspace) .member-badge{padding:3px 6px;font-size:9px}}
 @media(max-width:560px){:where(body.sdr-workspace) .member-list,:where(body.sdr-workspace) .member-editor{padding:17px}:where(body.sdr-workspace) .member-list-heading{align-items:flex-start;flex-direction:column}:where(body.sdr-workspace) .member-actions .button{width:100%}}
+@media(max-width:360px){:where(body.sdr-workspace) .member-row{gap:7px;padding-inline:4px}:where(body.sdr-workspace) .member-row>.avatar{display:none}:where(body.sdr-workspace) .member-badge{padding:3px 5px;font-size:8px}}
 
 /* Les éléments de navigation restent visibles sur un écran de bureau courant. */
 @media(min-width:801px){
