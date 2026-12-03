@@ -99,6 +99,17 @@ body.sdr-workspace{--ink:#292823;--cream:#faf9f4;--paper:#fffefa;--muted:#74756f
 :where(body.sdr-workspace) .response-popover ul{margin:0;padding-left:16px}
 :where(body.sdr-workspace) .response-popover li+li{margin-top:3px}
 :where(body.sdr-workspace) .response-popover p{margin:0;color:#69695f;font-size:11px}
+:where(body.sdr-workspace) .response-popover{animation:sdr-popover-in .18s cubic-bezier(.2,.8,.2,1) both}
+:where(body.sdr-workspace) .response-popover.is-closing{animation:sdr-popover-out .15s ease-in both;pointer-events:none}
+:where(body.sdr-workspace) .role-summary[data-role-group]{cursor:help}
+:where(body.sdr-workspace) .role-summary[data-role-group]:focus-visible{outline:3px solid #7556bd;outline-offset:3px}
+:where(body.sdr-workspace) .response-popover .role-popover-list{list-style:none;padding-left:0;min-width:170px}
+:where(body.sdr-workspace) .response-popover .role-popover-list li{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+:where(body.sdr-workspace) .role-popover-status{white-space:nowrap;font-size:10px;font-weight:600}
+:where(body.sdr-workspace) .role-popover-status.yes{color:#31724e}
+:where(body.sdr-workspace) .role-popover-status.maybe{color:#a76b09}
+@keyframes sdr-popover-in{from{opacity:0;transform:translateY(6px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes sdr-popover-out{from{opacity:1;transform:translateY(0) scale(1)}to{opacity:0;transform:translateY(4px) scale(.99)}}
 @media(hover:hover){:where(body.sdr-workspace) .role-summary:hover{transform:translateY(-2px)}}
 @media(max-width:360px){:where(body.sdr-workspace) .role-fraction{font-size:32px}}
 @media(prefers-reduced-motion:reduce){:where(body.sdr-workspace) .role-summary{transition:none}:where(body.sdr-workspace) .role-summary:hover{transform:none}}
@@ -280,6 +291,11 @@ body.sdr-workspace.sdr-relances-open{overflow:hidden}
 :where(body.sdr-workspace) button.casting-empty:disabled{opacity:.5;cursor:default}
 :where(body.sdr-workspace) .seat-picker{position:fixed;inset:0;width:860px;max-width:calc(100vw - 32px);max-height:85dvh;margin:auto;padding:0;border:1px solid #d5c8e5;border-radius:16px;background:var(--paper,#fffefa);color:var(--ink,#292924);box-shadow:0 20px 100px #30203d40;overflow:auto;overscroll-behavior:contain}
 :where(body.sdr-workspace) .seat-picker::backdrop{background:#30203d33}
+:where(body.sdr-workspace) .seat-picker{opacity:0;transform:translateY(8px) scale(.99);transition:opacity .2s ease,transform .2s ease,overlay .2s allow-discrete,display .2s allow-discrete}
+:where(body.sdr-workspace) .seat-picker:popover-open{opacity:1;transform:translateY(0) scale(1)}
+:where(body.sdr-workspace) .seat-picker::backdrop{opacity:0;transition:opacity .2s ease,overlay .2s allow-discrete,display .2s allow-discrete}
+:where(body.sdr-workspace) .seat-picker:popover-open::backdrop{opacity:1}
+@starting-style{:where(body.sdr-workspace) .seat-picker:popover-open{opacity:0;transform:translateY(8px) scale(.99)}:where(body.sdr-workspace) .seat-picker:popover-open::backdrop{opacity:0}}
 :where(body.sdr-workspace) .seat-picker-heading{position:sticky;top:0;z-index:1;display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:22px 24px 18px;background:#eee7f7;border-bottom:1px solid #dbd0e8}
 :where(body.sdr-workspace) .seat-picker-heading .eyebrow{font-size:9px;margin-bottom:8px;color:#74598f}
 :where(body.sdr-workspace) .seat-picker-heading h3{font-size:25px;line-height:1.2;margin:0}

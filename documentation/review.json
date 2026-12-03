@@ -1,10 +1,10 @@
 {
     "schema": 1,
     "reviewed": "2026-12-03",
-    "guides": "4bb648b5fc82c7270fa21814fdca960711f63643114dff4a4dbf8060b0b7c384",
+    "guides": "31e8c0f9204acc37f28a4f81ecb5fcd0ff620285f69476a9841a05f599a94438",
     "sources": {
-        "assets/app.css": "bfd10d10d4111dd421f63ea060eb83b9942f74ca88e0618430a9984c062a980b",
-        "assets/app.js": "512dc90e09f6a0f4bb13b9e481dbc7ab46bd8e93f1020d254c206ac84eec73d7",
+        "assets/app.css": "3e3b76afdea4dafa3fa0cfdac4346e3129af49ed5863aff0666d20e09ed00001",
+        "assets/app.js": "cc9d2816e2b207ef006eeea5eea9a4115908b433c25c5e9e513a6d58943eacd7",
         "assets/blocks.js": "9b509f6dd69a9a912bab7c7f360521c4d49f0c45bc157639281b4c5a00f241ef",
         "assets/documentation.css": "18f0873485da3325d424ac89a474d83c551532458be8efff350977144f8a2e35",
         "assets/documentation.js": "93067befd231c1bd2b050b3be667b07c1c347e85d1de5b0eb35e254b6f71c3b1",
@@ -44,7 +44,7 @@
         "reminders/class-sdr-event-reminders.php": "b2f7c3bd593a9445e89bcce70b2188d444d1bc163fa3aef73d469f6f4319a8f2",
         "reminders/response.css": "01f81fdcdfed4a60822c723506a603c638a82bcc5d3f0688c86d0892a2e7e533",
         "reminders/response.php": "387f8db54403e957f9ad1a883322f833f0c8431608956d0245f88740b189ebde",
-        "sdr-coulisses.php": "0fa3072a2c8061070698f370e8188985dcd543d80ccd637bae76e4c6ecb6e3d8",
+        "sdr-coulisses.php": "a6900b51af35819ae71ae7bb5799ab4f0def3503cde28c124e52f951ea4104a0",
         "sdr-relances.php": "fc0fd4b1b4665f5fa268c60ebe684f681396da9b01fc5721f27c3ea8154d6cb9",
         "templates/workspace.php": "f0107b896f3a65bc9aa4c06dd2bea2fa4c4627061522c30823ae2acfcf791db9",
         "tools/check-documentation.php": "ecdeb7259a63542000fb59ef6ec3c040de6b79b5145f5e3c139418a1e77a7cb1"

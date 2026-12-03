@@ -453,12 +453,14 @@
       return {key,singular,plural,people,count:key==='pending'?(e.responseProgress?.pending??people.length):people.length};
     });
   }
-  let responsePopover=null,responsePopoverTimer;
-  function closeResponsePopover(){
+  let responsePopover=null,responsePopoverTimer,responsePopoverId=0;
+  function closeResponsePopover(immediate=false){
     clearTimeout(responsePopoverTimer);
     if(!responsePopover)return;
     responsePopover.trigger.removeAttribute('aria-describedby');
-    responsePopover.element.remove();responsePopover=null;
+    const element=responsePopover.element;responsePopover=null;
+    if(immediate||window.matchMedia('(prefers-reduced-motion: reduce)').matches){element.remove();return;}
+    element.classList.add('is-closing');setTimeout(()=>element.remove(),160);
   }
   function positionResponsePopover(){
     if(!responsePopover)return;
@@ -470,19 +472,29 @@
   }
   function showResponsePopover(trigger,pinned=false){
     clearTimeout(responsePopoverTimer);
-    const frame=trigger.closest('.card-responses'),event=data.events.find(e=>e.id===Number(frame.dataset.responseEvent));
+    const role=trigger.dataset.roleGroup,frame=trigger.closest('.card-responses');
+    const event=data.events.find(e=>e.id===Number(role?trigger.dataset.roleEvent:frame?.dataset.responseEvent));
     if(!data.organizer||!event)return;
-    const group=responseGroups(event).find(group=>group.key===trigger.dataset.responseGroup);
-    if(!group)return;
-    closeResponsePopover();
-    const element=document.createElement('div');element.className='response-popover';element.id='response-popover-'+event.id;element.setAttribute('role','tooltip');
-    element.innerHTML=`<strong>${group.count} ${group.count>1?group.plural:group.singular}</strong>${group.people.length?`<ul>${group.people.map(person=>`<li>${h(person.name)}</li>`).join('')}</ul>`:`<p>${group.count?'Aucun nom disponible.':'Aucune personne dans cette catégorie.'}</p>`}`;
+    let content;
+    if(role){
+      if(!roleNames[role])return;
+      const people=event.responses.filter(person=>['yes','maybe'].includes(person.availability)&&person.roles.includes(role))
+        .sort((a,b)=>(a.availability==='maybe')-(b.availability==='maybe')||a.name.localeCompare(b.name,'fr'));
+      content=`<strong>${h(roleNames[role])} · ${people.length} candidature${people.length>1?'s':''}</strong>${people.length?`<ul class="role-popover-list">${people.map(person=>`<li><span>${h(person.name)}</span><small class="role-popover-status ${person.availability}">${person.availability==='maybe'?'Si besoin':'Partant·e'}</small></li>`).join('')}</ul>`:'<p>Aucune personne proposée pour ce rôle.</p>'}`;
+    }else{
+      const group=responseGroups(event).find(group=>group.key===trigger.dataset.responseGroup);
+      if(!group)return;
+      content=`<strong>${group.count} ${group.count>1?group.plural:group.singular}</strong>${group.people.length?`<ul>${group.people.map(person=>`<li>${h(person.name)}</li>`).join('')}</ul>`:`<p>${group.count?'Aucun nom disponible.':'Aucune personne dans cette catégorie.'}</p>`}`;
+    }
+    closeResponsePopover(true);
+    const element=document.createElement('div');element.className='response-popover';element.id='response-popover-'+(++responsePopoverId);element.setAttribute('role','tooltip');
+    element.innerHTML=content;
     document.body.append(element);element.style.left='0px';element.style.top='0px';
     trigger.setAttribute('aria-describedby',element.id);
     responsePopover={trigger,element,pinned};
     positionResponsePopover();
   }
-  const responseTrigger=target=>target.closest?.('.card-responses [data-response-group]');
+  const responseTrigger=target=>target.closest?.('.card-responses [data-response-group],.role-summary[data-role-group]');
   const responsePopoverContains=target=>responsePopover&&(responsePopover.trigger.contains(target)||responsePopover.element.contains(target));
   document.addEventListener('pointerover',event=>{
     if(event.pointerType==='touch')return;
@@ -531,7 +543,7 @@
     if(!roles.length)return '<p class="role-needs-empty">Besoins à préciser</p>';
     return `<div class="role-meters" style="--role-count:${roles.length}">${roles.map(([key,name])=>{
       const count=roleCounts(e,key),capacity=e.capacity[key],remaining=Math.max(0,capacity-count.selected),complete=remaining===0;
-      return `<section class="role-summary role-need-${key}${complete?' complete':''}" aria-label="${name} : ${count.proposed} candidature(s) pour ${capacity} place(s), dont ${count.maybe} si besoin ; ${count.selected} personne(s) retenue(s) ; ${complete?'complet':`${remaining} place(s) à pourvoir`}"><h4>${key==='joueur'?'Joueur·ses':name}</h4><p class="role-candidatures"><strong class="role-fraction">${count.proposed}<small>/${capacity}</small></strong><span>candidature${count.proposed>1?'s':''} / place${capacity>1?'s':''}</span></p><p class="role-remaining">${complete?'<span aria-hidden="true">✓</span> Complet':`${remaining} place${remaining>1?'s':''} à pourvoir`}</p>${count.maybe?`<p class="role-maybe">dont ${count.maybe} si besoin</p>`:''}<div class="role-selected"><span>Retenus</span><b>${count.selected}<i>/${capacity}</i></b></div><span class="meter" aria-hidden="true"><span style="width:${Math.min(100,count.selected/capacity*100)}%"></span></span></section>`;
+      return `<section class="role-summary role-need-${key}${complete?' complete':''}"${data.organizer?` tabindex="0" data-role-group="${key}" data-role-event="${e.id}"`: ''} aria-label="${name} : ${count.proposed} candidature(s) pour ${capacity} place(s), dont ${count.maybe} si besoin ; ${count.selected} personne(s) retenue(s) ; ${complete?'complet':`${remaining} place(s) à pourvoir`}"><h4>${key==='joueur'?'Joueur·ses':name}</h4><p class="role-candidatures"><strong class="role-fraction">${count.proposed}<small>/${capacity}</small></strong><span>candidature${count.proposed>1?'s':''} / place${capacity>1?'s':''}</span></p><p class="role-remaining">${complete?'<span aria-hidden="true">✓</span> Complet':`${remaining} place${remaining>1?'s':''} à pourvoir`}</p>${count.maybe?`<p class="role-maybe">dont ${count.maybe} si besoin</p>`:''}<div class="role-selected"><span>Retenus</span><b>${count.selected}<i>/${capacity}</i></b></div><span class="meter" aria-hidden="true"><span style="width:${Math.min(100,count.selected/capacity*100)}%"></span></span></section>`;
     }).join('')}</div>`;
   }
   function profileChipField(type,title,items,helper){return `<fieldset class="profile-chip-field"><legend>${title}</legend><p>${helper}</p><div class="profile-chips" data-chip-list="${type}">${items.map((item,i)=>`<span class="profile-chip"><span class="chip-text">${h(item)}</span><button type="button" data-remove-chip aria-label="Retirer ${h(item)}">×</button></span>`).join('')}</div><div class="profile-chip-entry"><input data-chip-input="${type}" maxlength="60" placeholder="Ex. les impros ratées"><button class="button secondary" type="button" data-add-chip="${type}">Ajouter <span>＋</span></button></div></fieldset>`;}

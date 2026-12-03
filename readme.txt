@@ -3,7 +3,7 @@ Contributors: myconcretelab
 Tags: theatre, events, members, availability
 Requires at least: 6.5
 Requires PHP: 8.1
-Stable tag: 1.17.4
+Stable tag: 1.17.5
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -51,6 +51,9 @@ conservent leur déploiement habituel.
 Elles sont conservées. Aucun effacement automatique n’est exécuté.
 
 == Changelog ==
+
+= 1.17.5 =
+* Les cartes Joueur·ses, MC et DJ affichent les candidatures et leur disponibilité dans une bulle. Les bulles des Coulisses s’ouvrent avec une animation douce.
 
 = 1.17.4 =
 * Menu latéral légèrement compacté et bouton Documentation placé dans l’en-tête, avec son icône.
